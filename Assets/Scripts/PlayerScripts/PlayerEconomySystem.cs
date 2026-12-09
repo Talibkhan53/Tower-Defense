@@ -1,14 +1,25 @@
-using System.Collections;
-using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class PlayerEconomySystem : MonoBehaviour
 {
-    private int currentEconomy;
-    private int coins = 50 ;
+
+    [SerializeField] private TMP_Text coinText; 
+    private int currentEconomy = 0;
+    //private int coins = 50 ;
 
    public void AddCoins(int amount) {
-        currentEconomy += coins;
+        currentEconomy += amount;
         Debug.Log("Total Coins:"+currentEconomy);
     }
+
+    public void ReduceCoins(int amount) {
+        currentEconomy -= amount;
+        Debug.Log("Total Coins:" + currentEconomy);
+    }
+
+    public void UpdateCoins() {
+        coinText.text = "Coins: " + currentEconomy.ToString();
+    }
+
 }

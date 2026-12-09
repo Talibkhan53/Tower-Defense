@@ -12,7 +12,7 @@ public class CastleDetection : MonoBehaviour
         Attack();
     }
     private void OnTriggerEnter2D(Collider2D collision) {
-        
+       
         if (collision.CompareTag("enemy")) {
             //Debug.Log("Enemy Entered Castle Range: " + collision.gameObject.name);
             currentTarget = collision.gameObject;

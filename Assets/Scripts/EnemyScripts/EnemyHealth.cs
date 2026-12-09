@@ -22,6 +22,10 @@ public class EnemyHealth : MonoBehaviour {
         if (Input.GetKeyDown(KeyCode.S)) {
             IncreaseHealth();
         }
+        if (Input.GetKeyDown(KeyCode.R)) {
+            economySystem.ReduceCoins(15);
+            economySystem.UpdateCoins();
+        }
     }
 
     public void TakeDamage(int damage) {
@@ -36,6 +40,7 @@ public class EnemyHealth : MonoBehaviour {
 
     private void Die() {
         economySystem.AddCoins(enemyReward);
+        economySystem.UpdateCoins();
 
         Destroy(gameObject);
     }

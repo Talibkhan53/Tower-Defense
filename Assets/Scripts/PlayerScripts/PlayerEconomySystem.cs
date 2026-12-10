@@ -3,22 +3,37 @@ using UnityEngine;
 
 public class PlayerEconomySystem : MonoBehaviour
 {
-
+    [SerializeField] private int startingCoin = 50;
     [SerializeField] private TMP_Text coinText; 
     private int currentEconomy = 0;
     //private int coins = 50 ;
 
-   public void AddCoins(int amount) {
+    private void Start() {
+        currentEconomy = startingCoin;
+        UpdateCoins();
+    }
+
+    public void AddCoins(int amount) {
         currentEconomy += amount;
         Debug.Log("Total Coins:"+currentEconomy);
+        UpdateCoins();
     }
 
-    public void ReduceCoins(int amount) {
-        currentEconomy -= amount;
-        Debug.Log("Total Coins:" + currentEconomy);
+    public bool TrySpend(int amount) {
+        
+        if (amount <= currentEconomy) {
+            currentEconomy -= amount;
+            Debug.Log("Total Coins:" + currentEconomy);
+            UpdateCoins();
+            return true;
+        }
+
+        Debug.Log("Not Enough Coins:" + currentEconomy);
+        return false;
+            
     }
 
-    public void UpdateCoins() {
+    private void UpdateCoins() {
         coinText.text = "Coins: " + currentEconomy.ToString();
     }
 
